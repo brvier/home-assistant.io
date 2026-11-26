@@ -80,6 +80,9 @@ Unlimited login attempts:
 Login attempts before ban:
   description: Failed login attempts before an IP address is banned, from 1 to 1000. Only shown when **Unlimited login attempts** is turned off.
   required: true
+Ban duration (minutes):
+  description: Minutes before a ban is lifted. Leave empty to keep bans forever. Only shown when **Unlimited login attempts** is turned off.
+  required: false
 CORS allowed origins:
   description: Origins that may make cross-origin requests. Include the scheme, for example `https://example.com`.
   required: false
@@ -161,7 +164,9 @@ If you use [Home Assistant Link](/integrations/link/) for remote access, Home As
 
 After a ban is added, a persistent notification appears in the Home Assistant frontend.
 
-IP bans do not expire automatically. To clear an IP ban, you can either:
+If **Ban duration (minutes)** is set, a ban is lifted once it is older than that, and the IP address gets a new set of login attempts. If the address is banned again, only its `banned_at` time is updated in `ip_bans.yaml`.
+
+Without a ban duration, IP bans do not expire. To clear an IP ban, you can either:
 
 - Remove the specific IP entry from `ip_bans.yaml`.
 - Delete the entire `ip_bans.yaml` file. It will be recreated automatically the next time a ban occurs.
